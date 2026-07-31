@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Girlfriend's Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --plum-deep:   #2a1a2c;
+    --plum-mid:    #3b2440;
+    --blush:       #f4cdd6;
+    --rose:        #e28fa0;
+    --gold:        #cf9d4f;
+    --cream:       #fbf3ec;
+    --burgundy:    #6d2a3c;
+    --line:        rgba(251,243,236,0.18);
+
+    --display: 'Cormorant Garamond', serif;
+    --body: 'Jost', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--plum-deep);
+    color: var(--cream);
+    font-family: var(--body);
+    font-weight: 300;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ambient floating petals */
+  .petals{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .petal{
+    position:absolute;
+    top:-5%;
+    width: 10px;
+    height: 12px;
+    background: var(--rose);
+    border-radius: 0 100% 0 100%;
+    opacity: 0.55;
+    animation: fall linear infinite;
+  }
+  .petal:nth-child(odd){ background: var(--gold); opacity:0.4; }
+  @keyframes fall{
+    0%{ transform: translateY(-10vh) translateX(0) rotate(0deg); }
+    100%{ transform: translateY(110vh) translateX(40px) rotate(220deg); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .petal{ animation: none; display:none; }
+  }
+
+  section{
+    position: relative;
+    z-index: 2;
+    padding: 7rem 6vw;
+  }
+
+  .eyebrow{
+    font-family: var(--body);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    color: var(--gold);
+    display:block;
+    margin-bottom: 1.2rem;
+  }
+
+  h1, h2, h3{
+    font-family: var(--display);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height: 100vh;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 4rem 6vw;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(226,143,160,0.16), transparent 60%),
+      var(--plum-deep);
+  }
+
+  .hero .eyebrow{ text-align:center; }
+
+  .hero h1{
+    font-size: clamp(2.6rem, 7vw, 5.2rem);
+    line-height: 1.05;
+    max-width: 16ch;
+    color: var(--cream);
+  }
+  .hero h1 em{
+    font-style: italic;
+    color: var(--blush);
+  }
+
+  .hero p.sub{
+    margin-top: 1.4rem;
+    font-size: 1.05rem;
+    color: rgba(251,243,236,0.7);
+    max-width: 42ch;
+  }
+
+  /* envelope */
+  .envelope-wrap{
+    margin-top: 3.5rem;
+    perspective: 1400px;
+  }
+
+  .envelope{
+    width: min(360px, 78vw);
+    aspect-ratio: 3/2;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .env-body{
+    position:absolute;
+    inset:0;
+    background: linear-gradient(160deg, var(--burgundy), #5a2233);
+    border-radius: 6px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55);
+  }
+
+  .env-flap{
+    position:absolute;
+    top:0; left:0; right:0;
+    height: 55%;
+    background: linear-gradient(160deg, #7c3247, var(--burgundy));
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 0.85s cubic-bezier(.6,.2,.2,1);
+    z-index: 3;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .env-seal{
+    position:absolute;
+    top: 40%; left:50%;
+    transform: translate(-50%,-50%);
+    width: 46px; height:46px;
+    background: radial-gradient(circle at 35% 30%, var(--gold), #a97a2e 70%);
+    border-radius: 50%;
+    z-index: 4;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--display);
+    font-style: italic;
+    color: var(--plum-deep);
+    font-size: 1.1rem;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .env-letter{
+    position:absolute;
+    left: 6%;
+    right: 6%;
+    bottom: 6%;
+    height: 78%;
+    background: var(--cream);
+    color: var(--plum-mid);
+    border-radius: 4px;
+    z-index: 2;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    transform: translateY(6%);
+    transition: transform 0.9s cubic-bezier(.2,.8,.2,1) 0.15s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 1.4rem;
+  }
+
+  .env-letter p{
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.5;
+  }
+
+  .envelope.open .env-flap{ transform: rotateX(180deg); z-index:1; }
+  .envelope.open .env-seal{ opacity:0; transform: translate(-50%,-50%) scale(0.4); }
+  .envelope.open .env-letter{ transform: translateY(-38%); }
+
+  .hint{
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(251,243,236,0.45);
+  }
+
+  /* ---------- SECTION DIVIDER ---------- */
+  .divider{
+    display:flex;
+    align-items:center;
+    gap: 1rem;
+    max-width: 200px;
+    margin: 0 auto 3rem;
+    color: var(--gold);
+  }
+  .divider::before, .divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--line);
+  }
+  .divider svg{ width:16px; height:16px; }
+
+  /* ---------- LETTER SECTION ---------- */
+  .letter-section{
+    background: var(--plum-mid);
+    text-align:center;
+  }
+  .letter-section .intro{
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .letter-section h2{
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--blush);
+    margin-bottom: 1.6rem;
+  }
+  .letter-section p{
+    font-family: var(--display);
+    font-size: 1.25rem;
+    line-height: 1.85;
+    color: rgba(251,243,236,0.88);
+  }
+  .letter-section .signoff{
+    margin-top: 2.2rem;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1.3rem;
+  }
+
+  /* ---------- REASONS ---------- */
+  .reasons{
+    background: var(--plum-deep);
+  }
+  .reasons-head{
+    text-align:center;
+    max-width: 600px;
+    margin: 0 auto 3.5rem;
+  }
+  .reasons-head h2{
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--cream);
+  }
+
+  .reasons-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.6px;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .reason-card{
+    background: var(--plum-deep);
+    padding: 2.4rem 1.8rem;
+    transition: background 0.35s ease;
+  }
+  .reason-card:hover{ background: var(--plum-mid); }
+
+  .reason-card .mark{
+    width: 30px; height:30px;
+    margin-bottom: 1.2rem;
+    color: var(--rose);
+  }
+
+  .reason-card h3{
+    font-size: 1.35rem;
+    color: var(--blush);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+
+  .reason-card p{
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: rgba(251,243,236,0.65);
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline-section{
+    background: var(--plum-mid);
+  }
+  .timeline-head{
+    text-align:center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+  }
+  .timeline-head h2{
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--cream);
+  }
+
+  .timeline{
+    max-width: 720px;
+    margin: 0 auto;
+    position:relative;
+    padding-left: 2.4rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .t-item{
+    position: relative;
+    padding-bottom: 3rem;
+  }
+  .t-item:last-child{ padding-bottom:0; }
+
+  .t-item::before{
+    content:"";
+    position:absolute;
+    left: -2.53rem;
+    top: 0.35rem;
+    width: 10px; height:10px;
+    border-radius:50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px var(--plum-mid), 0 0 0 5px var(--line);
+  }
+
+  .t-item .date{
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display:block;
+    margin-bottom: 0.4rem;
+  }
+
+  .t-item h3{
+    font-size: 1.5rem;
+    color: var(--blush);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+
+  .t-item p{
+    font-size: 0.95rem;
+    color: rgba(251,243,236,0.65);
+    line-height: 1.6;
+    max-width: 46ch;
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    background: var(--plum-deep);
+    text-align:center;
+    padding: 8rem 6vw 6rem;
+  }
+
+  .closing h2{
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    max-width: 18ch;
+    margin: 0 auto 1.4rem;
+    color: var(--cream);
+  }
+  .closing h2 em{ color: var(--rose); font-style: italic; }
+
+  .closing p{
+    color: rgba(251,243,236,0.6);
+    max-width: 40ch;
+    margin: 0 auto 2.4rem;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap: 0.6rem;
+    padding: 0.95rem 2.2rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    font-family: var(--body);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .btn:hover{ background: var(--gold); color: var(--plum-deep); }
+  .btn:focus-visible, a:focus-visible, .envelope:focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  footer{
+    text-align:center;
+    padding: 2.4rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(251,243,236,0.35);
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (max-width: 640px){
+    section{ padding: 4.5rem 7vw; }
+    .reasons-grid{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<section class="hero">
+  <span class="eyebrow">National Girlfriend's Day &nbsp;·&nbsp; August 1st</span>
+  <h1>For the one who makes<br><em>every ordinary day</em><br>feel like a celebration</h1>
+  <p class="sub">A small letter, a few reasons, and every moment in between all for my BIG HEAD.</p>
+
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Open the letter" aria-pressed="false">
+      <div class="env-letter">
+        <p>"Happy Girlfriend's Day, my BIG HEAD. Thank you for choosing my annonying ass, every single day."</p>
+      </div>
+      <div class="env-body"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">L</div>
+    </div>
+    <span class="hint">Click the envelope to open it</span>
+  </div>
+</section>
+
+<section class="letter-section">
+  <div class="intro">
+    <span class="eyebrow">A Letter</span>
+    <h2>To my BIG HEAD,</h2>
+    <p>
+      Today has a name, but honestly, you deserve one every day. You are the calm in my noise,
+      the laugh in my quiet, the person I want to tell things to before I've even finished thinking them.
+      This day is small  a card, a note, a name on a calendar  but what it stands for isn't.
+      So here's to you, and to us, and to every ordinary day you turn into something worth remembering.
+    </p>
+    <p class="signoff">Always yours, Old man</p>
+  </div>
+</section>
+
+<section class="reasons" id="reasons">
+  <div class="reasons-head">
+    <span class="eyebrow">Why You</span>
+    <h2>A few reasons, out of many</h2>
+  </div>
+
+  <div class="reasons-grid">
+    <div class="reason-card">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7.5-4.6-10-9.3C0.3 8 2 4 6 4c2.3 0 4 1.4 6 4 2-2.6 3.7-4 6-4 4 0 5.7 4 4 7.7C19.5 16.4 12 21 12 21z"/></svg>
+      <h3>You listen fully</h3>
+      <p>Not waiting for your turn to speak, actually listening, until I feel heard.</p>
+    </div>
+    <div class="reason-card">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2 2M17 17l2 2M4.9 19.1l2-2M17 7l2-2"/></svg>
+      <h3>You bring the light</h3>
+      <p>You find the bright side of a hard day before I even know I need it.</p>
+    </div>
+    <div class="reason-card">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4h16v12H8l-4 4V4z"/></svg>
+      <h3>You're honest, kindly</h3>
+      <p>You tell me the truth, gently — the kind of honesty that makes me trust you more.</p>
+    </div>
+    <div class="reason-card">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12l4-8h10l4 8-9 9-9-9z"/></svg>
+      <h3>You remember the little things</h3>
+      <p>The times I tell you about what's going on with my life and you always remember</p>
+    </div>
+    <div class="reason-card">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M4 8l8-5 8 5M4 8v10l8 5 8-5V8"/></svg>
+      <h3>You make texts feel exciting</h3>
+      <p>Even the boring texts turn into something fun when you're the one I am texting.</p>
+    </div>
+    <div class="reason-card">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7.5-4.6-10-9.3C0.3 8 2 4 6 4c2.3 0 4 1.4 6 4 2-2.6 3.7-4 6-4 4 0 5.7 4 4 7.7C19.5 16.4 12 21 12 21z"/></svg>
+      <h3>You just... get me</h3>
+      <p>No performance needed. I can just be myself, and somehow that's always enough for you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="timeline-section" id="story">
+  <div class="timeline-head">
+    <span class="eyebrow">Our Story So Far</span>
+    <h2>A few moments worth marking</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="t-item">
+      <span class="date">The Beginning</span>
+      <h3>The day we met</h3>
+      <p>Church, of all places — I was the IT HOD and you were just someone on the team. I don't think either of us expected the tech department to lead here.</p>
+    </div>
+    <div class="t-item">
+      <span class="date">First Date</span>
+      <h3>I know we really haven't had a first date yet but our meetings have been very special</h3>
+      <p>We just have this special connection that makes every conversation feel like a date.</p>
+    </div>
+    <div class="t-item">
+      <span class="date">A Turning Point</span>
+      <h3>Honestly I have had my doubts about this long distance relationship but we are working it out </h3>
+      <p>We have had our ups and downs but we are working it out and I am glad we are still together, and if we later do not end up together I hope we can still be friends.</p>
+      <p>You are really one of a kind.</p>
+    </div>
+    <div class="t-item">
+      <span class="date">Today</span>
+      <h3>Right now, with you</h3>
+      <p>Still choosing you. Still glad I did the first time.</p>
+    </div>
+  </div>
+</section>
+<section class="closing">
+  <span class="eyebrow">Happy Girlfriend's Day</span>
+  <h2>Here's to <em>us</em>, and to many more days worth celebrating.</h2>
+  <button class="btn" onclick="document.getElementById('envelope').scrollIntoView({behavior:'smooth'})">
+    Read the letter again
+  </button>
+</section>
+
+<footer>Made with care, for my BIG HEAD · Girlfriend's Day</footer>
+
+<script>
+  // envelope open/close
+  const envelope = document.getElementById('envelope');
+  function toggleEnvelope(){
+    const isOpen = envelope.classList.toggle('open');
+    envelope.setAttribute('aria-pressed', isOpen);
+  }
+  envelope.addEventListener('click', toggleEnvelope);
+  envelope.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      toggleEnvelope();
+    }
+  });
+
+  // ambient petals
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion){
+    const wrap = document.getElementById('petals');
+    const count = window.innerWidth < 640 ? 10 : 18;
+    for(let i=0; i<count; i++){
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random()*100 + 'vw';
+      p.style.animationDuration = (10 + Math.random()*10) + 's';
+      p.style.animationDelay = (Math.random()*10) + 's';
+      p.style.opacity = 0.25 + Math.random()*0.3;
+      wrap.appendChild(p);
+    }
+  }
+</script>
+
+</body>
+</html>
